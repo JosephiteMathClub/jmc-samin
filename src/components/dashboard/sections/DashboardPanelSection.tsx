@@ -713,11 +713,11 @@ const DashboardPanelSectionComponent: React.FC<DashboardPanelSectionProps> = ({
               {/* Core Executive Categories */}
               {[
                 { id: 'president', label: 'President', icon: Star, defaultRole: 'President', note: 'Single line layout on panel page' },
-                { id: 'generalSecretary', label: 'General Secretary', icon: Briefcase, defaultRole: 'General Secretary', note: 'Single line layout on panel page' },
-                { id: 'deputyPresidents', label: 'Deputy Presidents', icon: Award, defaultRole: 'Deputy President', note: 'Single line layout on panel page' },
+                { id: 'deputyPresidents', label: 'Deputy Presidents', icon: Award, defaultRole: 'Deputy President', note: 'Single line layout on panel page (after President)' },
+                { id: 'generalSecretary', label: 'General Secretary', icon: Briefcase, defaultRole: 'General Secretary', note: 'Single line layout on panel page (after Deputy Presidents)' },
                 { id: 'vicePresidents', label: 'Vice Presidents', icon: Award, defaultRole: 'Vice President', note: 'Displayed in rounded square boxes (cards)' },
-                { id: 'assistantVicePresidents', label: 'Assistant Vice Presidents', icon: Users, defaultRole: 'Assistant Vice President', note: 'Separate section (displayed in list format on panel page)' },
-                { id: 'departments', label: 'Department Heads', icon: Users, isDept: true, defaultRole: 'Head of Department' },
+                { id: 'departments', label: 'Department Heads', icon: Users, isDept: true, defaultRole: 'Head of Department', note: 'Displayed in list format (after Vice Presidents)' },
+                { id: 'assistantVicePresidents', label: 'Assistant Vice Presidents', icon: Users, defaultRole: 'Assistant Vice President', note: 'Separate section (displayed in list format after Asst. General Secretary)' },
               ].map((category) => {
                 const list = (executiveTab === 'current' 
                   ? data?.executive?.current?.[category.id] 
@@ -1274,27 +1274,27 @@ const DashboardPanelSectionComponent: React.FC<DashboardPanelSectionProps> = ({
                       const cat = e.target.value;
                       setPlaceCategory(cat);
                       if (cat === 'president') setPlaceRole('President');
-                      else if (cat === 'generalSecretary') setPlaceRole('General Secretary');
                       else if (cat === 'deputyPresidents') setPlaceRole('Deputy President');
+                      else if (cat === 'generalSecretary') setPlaceRole('General Secretary');
                       else if (cat === 'vicePresidents') setPlaceRole('Vice President');
-                      else if (cat === 'assistantVicePresidents') setPlaceRole('Assistant Vice President');
                       else if (cat === 'departments') setPlaceRole('Head of ' + placeDept);
+                      else if (cat === 'secretaries.asstGeneralSecretary') setPlaceRole('Assistant General Secretary');
+                      else if (cat === 'assistantVicePresidents') setPlaceRole('Assistant Vice President');
                       else if (cat === 'secretaries.jointSecretary') setPlaceRole('Joint Secretary');
                       else if (cat === 'secretaries.organizingSecretary') setPlaceRole('Organizing Secretary');
-                      else if (cat === 'secretaries.asstGeneralSecretary') setPlaceRole('Assistant General Secretary');
                       else if (cat === 'secretaries.correspondingSecretary') setPlaceRole('Corresponding Secretary');
                     }}
                     className="w-full px-4 py-3 bg-white/5 border border-white/10 focus:border-amber-500 rounded-xl text-white font-mono text-xs focus:outline-none transition-colors cursor-pointer"
                   >
                     <option value="president" className="bg-zinc-900 text-white">President</option>
-                    <option value="generalSecretary" className="bg-zinc-900 text-white">General Secretary</option>
                     <option value="deputyPresidents" className="bg-zinc-900 text-white">Deputy President</option>
+                    <option value="generalSecretary" className="bg-zinc-900 text-white">General Secretary</option>
                     <option value="vicePresidents" className="bg-zinc-900 text-white">Vice President</option>
-                    <option value="assistantVicePresidents" className="bg-zinc-900 text-white">Assistant Vice President</option>
                     <option value="departments" className="bg-zinc-900 text-white">Department Head</option>
+                    <option value="secretaries.asstGeneralSecretary" className="bg-zinc-900 text-white">Assistant General Secretary</option>
+                    <option value="assistantVicePresidents" className="bg-zinc-900 text-white">Assistant Vice President</option>
                     <option value="secretaries.jointSecretary" className="bg-zinc-900 text-white">Joint Secretary</option>
                     <option value="secretaries.organizingSecretary" className="bg-zinc-900 text-white">Organizing Secretary</option>
-                    <option value="secretaries.asstGeneralSecretary" className="bg-zinc-900 text-white">Assistant General Secretary</option>
                     <option value="secretaries.correspondingSecretary" className="bg-zinc-900 text-white">Corresponding Secretary</option>
                   </select>
                 </div>

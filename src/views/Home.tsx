@@ -16,6 +16,10 @@ const Agenda = dynamic(() => import('../components/home/Agenda').then(mod => mod
   loading: () => <div className="py-24 flex items-center justify-center"><Skeleton className="w-full max-w-7xl h-[400px] rounded-[3rem]" /></div>
 });
 
+const MathManiaShowcase = dynamic(() => import('../components/home/MathManiaShowcase').then(mod => mod.MathManiaShowcase), {
+  loading: () => <div className="py-24 flex items-center justify-center"><Skeleton className="w-full max-w-7xl h-[400px] rounded-[3rem]" /></div>
+});
+
 const Testimonials = dynamic(() => import('../components/home/Testimonials').then(mod => mod.Testimonials), {
   loading: () => <div className="py-24 flex items-center justify-center"><Skeleton className="w-full max-w-7xl h-[400px] rounded-[3rem]" /></div>
 });
@@ -85,6 +89,7 @@ const Home = () => {
 
       <div className="relative z-10 flex flex-col">
         <Memories home={home} gallery={gallery} shouldReduceGfx={shouldReduceGfx} />
+        <MathManiaShowcase />
         <Agenda home={home} />
         <Testimonials home={home} duplicatedTestimonials={duplicatedTestimonials} shouldReduceGfx={shouldReduceGfx} />
       </div>

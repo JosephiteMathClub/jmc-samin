@@ -3036,46 +3036,44 @@ const EventRegister = () => {
                             </p>
                           </div>
                         ) : (
-                          <>
-                            <div className="bg-amber-500/5 p-5 rounded-3xl border border-amber-500/10">
-                              <p className="text-[10px] font-black uppercase tracking-widest text-amber-500 mb-2">Instructions</p>
-                              <ol className="text-[10px] space-y-2 text-zinc-400 list-decimal pl-4 font-bold">
-                                <li>Send BDT <strong className="text-white">{finalAmount}</strong> to bKash Number: <strong className="text-white">{formConfig.bkashNumber}</strong> (Send Money)</li>
-                                <li>Type your Send Money transaction ID (TrxID) and mobile number details below.</li>
-                                <li>An administrator will perform confirmation checks on the bank ledger.</li>
-                              </ol>
+                          <div className="space-y-6">
+                            <div className="bg-amber-500/5 p-4 rounded-2xl border border-amber-500/10">
+                              <p className="text-[10px] font-black uppercase tracking-widest text-amber-500 mb-1">Payment Guideline</p>
+                              <p className="text-xs text-zinc-400">
+                                Send BDT <strong className="text-white">{finalAmount}</strong> to bKash Number: <strong className="text-white">{formConfig.bkashNumber}</strong> (Send Money). An administrator will verify it on the bank ledger.
+                              </p>
                             </div>
 
                             {/* bKash Phone */}
-                            <div className="space-y-3">
-                              <label className="text-[10px] font-black uppercase tracking-wider text-zinc-500">bKash Phone Number</label>
+                            <div className="space-y-2">
+                              <label className="text-[10px] font-black uppercase tracking-wider text-zinc-500">Sender bKash Phone Number</label>
                               <div className="relative group">
-                                <Phone className="absolute left-6 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 group-focus-within:text-amber-500 transition-colors" />
+                                <Phone className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 group-focus-within:text-amber-500 transition-colors" />
                                 <input 
                                   type="tel"
                                   placeholder="01XXXXXXXXX"
                                   value={bkashNumber}
                                   onChange={(e) => setBkashNumber(e.target.value)}
-                                  className="w-full pl-14 pr-6 py-4.5 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:border-amber-500/50 focus:ring-4 focus:ring-amber-500/10 transition-all text-sm font-bold text-white placeholder:text-zinc-600"
+                                  className="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-amber-500/50 text-xs font-bold text-white placeholder:text-zinc-600"
                                 />
                               </div>
                             </div>
 
                             {/* TrxID */}
-                            <div className="space-y-3">
+                            <div className="space-y-2">
                               <label className="text-[10px] font-black uppercase tracking-wider text-zinc-500">Transaction ID (TrxID)</label>
                               <div className="relative group">
-                                <Hash className="absolute left-6 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 group-focus-within:text-amber-500 transition-colors" />
+                                <Hash className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 group-focus-within:text-amber-500 transition-colors" />
                                 <input 
                                   type="text"
                                   placeholder="E.G. A1B2C3D4E5"
                                   value={trxnid}
                                   onChange={(e) => setTrxnid(e.target.value.toUpperCase())}
-                                  className="w-full pl-14 pr-6 py-4.5 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:border-amber-500/50 focus:ring-4 focus:ring-amber-500/10 transition-all text-sm font-bold text-white placeholder:text-zinc-600"
+                                  className="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-amber-500/50 text-xs font-bold text-white placeholder:text-zinc-600 font-mono uppercase"
                                 />
                               </div>
                             </div>
-                          </>
+                          </div>
                         )}
 
                         {/* Submit Button */}

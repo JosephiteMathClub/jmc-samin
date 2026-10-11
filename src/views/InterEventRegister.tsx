@@ -122,7 +122,7 @@ const DEFAULT_SEGMENT_DESCRIPTIONS: Record<string, string> = {
   "Wall Magazine Display": "Design an informative, visually captivating physical wall poster/magazine showcasing mathematical discoveries, history, or modern research."
 };
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '../context/AuthContext';
 import { useContent } from '../context/ContentContext';
 
@@ -249,6 +249,7 @@ export function getSegmentTeamSize(id: string, segmentList?: any[]): number {
 
 export default function InterEventRegister() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { user, profile, loading: authLoading, isAdmin, isSuperAdmin } = useAuth();
   const { content } = useContent();
 
@@ -522,7 +523,7 @@ export default function InterEventRegister() {
   
   const [senderBkash, setSenderBkash] = useState("");
   const [trxnId, setTrxnId] = useState("");
-  
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [showSlipModal, setShowSlipModal] = useState(false);
@@ -3772,38 +3773,47 @@ export default function InterEventRegister() {
 
               {/* Input details */}
               {!isProxyRegistration && finalPrice > 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-                  {/* Sender bKash Phone */}
-                  <div className="space-y-3">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-zinc-500 flex items-center gap-2 font-mono">
-                      bKash Sender Mobile <span className="text-pink-500">*</span>
-                    </label>
-                    <div className="relative">
-                      <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
-                      <input
-                        type="text"
-                        value={senderBkash}
-                        onChange={(e) => setSenderBkash(e.target.value)}
-                        placeholder="E.G. 017XXXXXXXX"
-                        className="w-full bg-black/40 border border-white/10 rounded-xl pl-12 pr-4 py-4 text-xs font-bold text-white focus:outline-none focus:border-pink-500/50 focus:ring-4 focus:ring-pink-500/5 transition-all"
-                      />
-                    </div>
+                <div className="space-y-6 mt-8">
+                  <div className="bg-pink-500/5 p-4 rounded-2xl border border-pink-500/10">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-pink-400 mb-1">Payment Guideline</p>
+                    <p className="text-xs text-zinc-400 font-mono">
+                      Send BDT <strong className="text-white">{finalPrice}</strong> to bKash: <strong className="text-white">{bkashTarget}</strong>. Paste your sender number & TrxID below for manual ledger verification.
+                    </p>
                   </div>
 
-                  {/* Transaction ID */}
-                  <div className="space-y-3">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-zinc-500 flex items-center gap-2 font-mono">
-                      Transaction ID (TrxID) <span className="text-pink-500">*</span>
-                    </label>
-                    <div className="relative">
-                      <Hash className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
-                      <input
-                        type="text"
-                        value={trxnId}
-                        onChange={(e) => setTrxnId(e.target.value)}
-                        placeholder="E.G. KLS8DHF6SK"
-                        className="w-full bg-black/40 border border-white/10 rounded-xl pl-12 pr-4 py-4 text-xs font-bold text-white focus:outline-none focus:border-pink-500/50 focus:ring-4 focus:ring-pink-500/5 transition-all uppercase tracking-wider font-mono"
-                      />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {/* Sender bKash Phone */}
+                    <div className="space-y-3">
+                      <label className="text-[10px] font-black uppercase tracking-widest text-zinc-500 flex items-center gap-2 font-mono">
+                        bKash Sender Mobile <span className="text-pink-500">*</span>
+                      </label>
+                      <div className="relative">
+                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                        <input
+                          type="text"
+                          value={senderBkash}
+                          onChange={(e) => setSenderBkash(e.target.value)}
+                          placeholder="E.G. 017XXXXXXXX"
+                          className="w-full bg-black/40 border border-white/10 rounded-xl pl-12 pr-4 py-4 text-xs font-bold text-white focus:outline-none focus:border-pink-500/50 focus:ring-4 focus:ring-pink-500/5 transition-all"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Transaction ID */}
+                    <div className="space-y-3">
+                      <label className="text-[10px] font-black uppercase tracking-widest text-zinc-500 flex items-center gap-2 font-mono">
+                        Transaction ID (TrxID) <span className="text-pink-500">*</span>
+                      </label>
+                      <div className="relative">
+                        <Hash className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                        <input
+                          type="text"
+                          value={trxnId}
+                          onChange={(e) => setTrxnId(e.target.value)}
+                          placeholder="E.G. KLS8DHF6SK"
+                          className="w-full bg-black/40 border border-white/10 rounded-xl pl-12 pr-4 py-4 text-xs font-bold text-white focus:outline-none focus:border-pink-500/50 focus:ring-4 focus:ring-pink-500/5 transition-all uppercase tracking-wider font-mono"
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>

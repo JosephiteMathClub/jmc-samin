@@ -52,10 +52,10 @@ export const viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://jmc-sjs.org"),
   title: {
-    default: "Josephite Math Club | JMC Official",
+    default: "Josephite Math Club (JMC) | 8th Josephite Math Mania 2026",
     template: "%s | Josephite Math Club",
   },
-  description: "The official platform of Josephite Math Club. Promoting analytical excellence, critical thinking, research, workshops, and mathematical olympiad spirit.",
+  description: "8th Josephite Math Mania 2026 hosted by St. Joseph Higher Secondary School & Josephite Math Club (JMC) with Bangladesh Math Olympiad (BdMO) and Ganit School. Let Infinity Be Your Limit.",
   applicationName: "Josephite Math Club",
   appleWebApp: {
     capable: true,
@@ -66,16 +66,33 @@ export const metadata: Metadata = {
     telephone: false,
   },
   keywords: [
+    "8th Josephite Math Mania 2026",
+    "Josephite Math Mania 2026",
+    "Josephite Math Mania",
     "Josephite Math Club",
+    "JMC",
     "JMC Official",
+    "St. Joseph Higher Secondary School",
     "St. Joseph School Dhaka Math Club",
+    "Bangladesh Math Olympiad",
+    "BdMO",
+    "Ganit School",
+    "Math Olympiad regional qualification",
+    "Let Infinity Be Your Limit",
+    "Find-based Math Olympiad",
+    "Proof-based Math Olympiad",
+    "Human Calculator",
+    "Calculus Bee",
+    "Escape Room Math",
+    "Geometry Dash Math",
+    "Probability Pressure",
+    "5 Minute Professor",
+    "Crack the Code",
+    "Sudoku",
+    "Rubik's Cube Showdown",
+    "Wall Magazine",
     "Math Club Bangladesh",
-    "Mathematics Olympiad",
-    "Math Research St. Joseph",
-    "Academic Club Dhaka",
-    "Math Competitions Dhaka",
-    "SJS Math",
-    "Excellence in Mathematics",
+    "Academic Festival Dhaka",
   ],
   authors: [{ name: "Josephite Math Club", url: "https://jmc-sjs.org" }],
   creator: "Josephite Math Club Panel",
@@ -84,8 +101,8 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Josephite Math Club | JMC Official",
-    description: "Discover the world where logic meets creativity. Official news, notices, challenge problems, and events of the Josephite Math Club, active since 2015.",
+    title: "8th Josephite Math Mania 2026 | Josephite Math Club (JMC)",
+    description: "From September 24 to 26, 2026, St. Joseph Higher Secondary School proudly hosted the 8th Josephite Math Mania 2026 organized by JMC. Official academic partnership with BdMO & Ganit School featuring 22 diverse segments. Motto: 'Let Infinity Be Your Limit'.",
     url: "https://jmc-sjs.org",
     siteName: "Josephite Math Club",
     locale: "en_US",
@@ -96,21 +113,21 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/png",
-        alt: "Josephite Math Club Official Showcase Banner",
+        alt: "8th Josephite Math Mania 2026 - St. Joseph Higher Secondary School",
       },
       {
         url: "/images/og-image.png",
         width: 1200,
         height: 630,
         type: "image/png",
-        alt: "Josephite Math Club Official Showcase Banner",
+        alt: "8th Josephite Math Mania 2026 - St. Joseph Higher Secondary School",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Josephite Math Club | JMC Official",
-    description: "Explore mathematics beyond textbook formulas. Challenge problems, workshops, events, and a vibrant community.",
+    title: "8th Josephite Math Mania 2026 | Josephite Math Club",
+    description: "The premier academic festival hosted by St. Joseph Higher Secondary School and JMC in partnership with BdMO & Ganit School. Let Infinity Be Your Limit.",
     images: ["https://jmc-sjs.org/images/og-image.png", "/images/og-image.png"],
   },
   robots: {
@@ -230,6 +247,49 @@ export default function RootLayout({
             "url": "https://jmc-sjs.org/developers"
           }
         ]
+      },
+      {
+        "@type": "Event",
+        "@id": "https://jmc-sjs.org/#mathmania2026",
+        "name": "8th Josephite Math Mania 2026",
+        "alternateName": ["Josephite Math Mania 2026", "8th JMM 2026", "JMC Math Mania 2026"],
+        "description": "From September 24 to September 26, 2026, St. Joseph Higher Secondary School proudly hosted one of the country's most anticipated academic festivals—the 8th Josephite Math Mania 2026. Organized by the Josephite Math Club (JMC), this landmark event transformed the campus into a vibrant hub for brilliant young minds, problem-solvers, and mathematical enthusiasts. A Gateway to National Excellence: A defining milestone of this year's edition was its official academic partnership with the Bangladesh Math Olympiad (BdMO) and Ganit School. Elevating the competitive stakes, top performers in the premier Math Olympiad segments secured direct qualification for the regional round of the Bangladesh Math Olympiad, seamlessly bridging institutional passion with national-level recognition. Diverse Segments and Immersive Challenges: Spanning three action-packed days, the festival featured an expansive lineup of 22 diverse segments, including 15 offline competitive events designed to test analytical depth, speed, strategic thinking, and collaboration: Individual & Intellectual Showdowns: Find-based and Proof-based Math Olympiads, IQ Test, Human Calculator, Genesis, Geometry Dash, Probability Pressure, Crack the Code, Sudoku, Rubik's Cube Showdown, 5 Minute Professor, and Calculus Bee. Team & Interactive Adventures: Escape Room, Tic-Tac-Toe, Treasure Hunt, and creative Wall Magazine displays. Driven by the motto 'Let Infinity Be Your Limit', the festival cemented St. Joseph's legacy as a premier cradle of critical thinking.",
+        "startDate": "2026-09-24T08:00:00+06:00",
+        "endDate": "2026-09-26T18:00:00+06:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "St. Joseph Higher Secondary School",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "97 Asad Avenue, Mohammadpur",
+            "addressLocality": "Dhaka",
+            "postalCode": "1207",
+            "addressCountry": "Bangladesh"
+          }
+        },
+        "organizer": {
+          "@id": "https://jmc-sjs.org/#organization"
+        },
+        "sponsor": [
+          {
+            "@type": "Organization",
+            "name": "Bangladesh Math Olympiad (BdMO)",
+            "url": "https://matholympiad.org.bd"
+          },
+          {
+            "@type": "Organization",
+            "name": "Ganit School"
+          }
+        ],
+        "offers": {
+          "@type": "Offer",
+          "url": "https://jmc-sjs.org/events",
+          "price": "0",
+          "priceCurrency": "BDT",
+          "availability": "https://schema.org/InStock"
+        }
       }
     ]
   };

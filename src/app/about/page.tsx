@@ -2,28 +2,31 @@ import About from "@/views/About";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About JMC - History & Executive Panel",
-  description: "Learn about the mission, founding history, organizational structure, and executive committee of the Josephite Math Club (EST. 2015).",
+  title: "About JMC - History, Executive Committee & Legacy",
+  description: "Learn about the mission, founding history, Executive Committee (EC), Moderators, and Alumni of Josephite Math Club (EST. 2015). Driven by 'Let Infinity Be Your Limit'.",
   keywords: [
     "About Josephite Math Club",
+    "Josephite Math Mania legacy",
+    "8th Josephite Math Mania 2026",
+    "Let Infinity Be Your Limit",
+    "JMC Executive Committee",
     "JMC SJS Dhaka History",
-    "Josephite Math Club Executive Committee",
-    "JMC Moderators and Founder",
-    "St. Joseph School Dhaka Clubs",
+    "JMC Moderators and Alumni",
+    "St. Joseph Higher Secondary School Clubs",
   ],
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: "About JMC - History & Executive Panel | Josephite Math Club",
-    description: "Discover the founding history, constitution, active moderators, and executive committee of the Josephite Math Club since 2015.",
+    description: "Discover the founding history, constitution, active moderators, alumni legacy, and executive committee of the Josephite Math Club since 2015. Organizers of the 8th Josephite Math Mania 2026.",
     url: "https://jmc-sjs.org/about",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Josephite Math Club",
-    description: "Learn about our founding history, constitution, active moderators, and executive committee since 2015.",
+    title: "About Josephite Math Club (JMC)",
+    description: "Learn about our founding history, constitution, executive committee, and our landmark 8th Josephite Math Mania 2026 festival.",
   },
 };
 
@@ -61,6 +64,21 @@ export default function Page() {
             "item": "https://jmc-sjs.org/about"
           }
         ]
+      },
+      {
+        "@type": "EducationalOrganization",
+        "name": "Josephite Math Club",
+        "parentOrganization": {
+          "@type": "HighSchool",
+          "name": "St. Joseph Higher Secondary School",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Dhaka",
+            "addressCountry": "Bangladesh"
+          }
+        },
+        "slogan": "Let Infinity Be Your Limit",
+        "description": "Premier cradle of critical thinking and intellectual growth. Organizers of the 8th Josephite Math Mania 2026, guided by dedicated Executive Committee members, faculty moderators, and an active alumni network."
       }
     ]
   };

@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useContent } from '../context/ContentContext';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { supabase } from '../lib/supabase';
 import { useToast } from '../context/ToastContext';
 import ScrollReveal from '../components/ScrollReveal';
@@ -37,6 +37,7 @@ const RegisterMember = () => {
   const { user, profile, isAdmin, loading: authLoading, refreshProfile } = useAuth();
   const { content, loading: contentLoading } = useContent();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { showToast } = useToast();
   const { shouldReduceGfx } = usePerformance();
   
@@ -1304,7 +1305,6 @@ const RegisterMember = () => {
                               <label className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 ml-1">TrxID</label>
                               <input 
                                 type="text"
-                                required
                                 value={trxnid}
                                 onChange={(e) => setTrxnid(e.target.value)}
                                 placeholder="TRANSACTION ID"
@@ -1315,7 +1315,6 @@ const RegisterMember = () => {
                               <label className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 ml-1">Your bKash Number</label>
                               <input 
                                 type="text"
-                                required
                                 value={bkashNumber}
                                 onChange={(e) => {
                                   const val = e.target.value.replace(/\D/g, '');
