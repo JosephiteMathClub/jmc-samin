@@ -2,32 +2,28 @@ import Notices from "@/views/Notices";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Official Announcements & Club Notices | 8th Josephite Math Mania 2026",
-  description: "Read official circulars, 8th Josephite Math Mania 2026 schedules, BdMO partnership guidelines, result publications, and notifications from Josephite Math Club (JMC).",
+  title: "Official Announcements & Club Notices",
+  description: "Read official circulars, notice boards, schedule updates, result publications, and syllabus declarations of the Josephite Math Club.",
   keywords: [
-    "8th Josephite Math Mania 2026 Notices",
-    "Josephite Math Mania Announcements",
     "JMC Notices",
     "Math Club Circulars Dhaka",
-    "BdMO Regional Selection Josephite",
     "Olympiad Syllabus BD",
     "Math Club Announcements",
     "Josephite Results Publications",
-    "Let Infinity Be Your Limit",
   ],
   alternates: {
     canonical: "/notices",
   },
   openGraph: {
-    title: "Official Announcements & Notices | 8th Josephite Math Mania 2026",
-    description: "Stay informed with official circulars, event schedule updates, 8th Josephite Math Mania 2026 results, and math club notifications from St. Joseph Higher Secondary School.",
+    title: "Official Announcements & Club Notices | Josephite Math Club",
+    description: "Stay informed with official circulars, event schedule updates, olympiad results, and math club notifications.",
     url: "https://jmc-sjs.org/notices",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Official Notices - 8th Josephite Math Mania 2026",
-    description: "Access official results, syllabus guidelines, and schedule announcements for the 8th Josephite Math Mania 2026.",
+    title: "Official Notices - Josephite Math Club",
+    description: "Access official results, syllabus guidelines, and schedule announcements from Josephite Math Club.",
   },
 };
 

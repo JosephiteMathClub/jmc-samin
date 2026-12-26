@@ -535,27 +535,7 @@ const PanelView = () => {
                       </div>
                     )}
 
-                    {/* Line 2: Deputy Presidents */}
-                    {filteredDeputyPresidents.length > 0 && (
-                      <div className="space-y-8">
-                        <SubHeader>DEPUTY PRESIDENTS</SubHeader>
-                        <div className="flex flex-wrap justify-center gap-8">
-                          {filteredDeputyPresidents.map((p: any, i: number) => (
-                            <div key={`dp-${i}`} className="w-full max-w-xs sm:max-w-sm">
-                              <Flashcard 
-                                {...p} 
-                                role={p.role || "Deputy President"}
-                                icon={Award} 
-                                isAdmin={isAdmin}
-                                onUpload={(url: string) => handleMemberUpdate(getMemberPath('deputyPresidents', i), url)}
-                              />
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Line 3: General Secretary */}
+                    {/* Line 2: General Secretary */}
                     {filteredGeneralSecretary.length > 0 && (
                       <div className="space-y-8">
                         <SubHeader>GENERAL SECRETARY</SubHeader>
@@ -575,7 +555,27 @@ const PanelView = () => {
                       </div>
                     )}
 
-                    {/* Line 4: Vice Presidents: In rounded square boxes (Flashcard) */}
+                    {/* Line 3: Deputy Presidents */}
+                    {filteredDeputyPresidents.length > 0 && (
+                      <div className="space-y-8">
+                        <SubHeader>DEPUTY PRESIDENTS</SubHeader>
+                        <div className="flex flex-wrap justify-center gap-8">
+                          {filteredDeputyPresidents.map((p: any, i: number) => (
+                            <div key={`dp-${i}`} className="w-full max-w-xs sm:max-w-sm">
+                              <Flashcard 
+                                {...p} 
+                                role={p.role || "Deputy President"}
+                                icon={Award} 
+                                isAdmin={isAdmin}
+                                onUpload={(url: string) => handleMemberUpdate(getMemberPath('deputyPresidents', i), url)}
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Vice Presidents: In rounded square boxes (Flashcard) */}
                     {filteredVicePresidents.length > 0 && (
                       <div className="space-y-12">
                         <SubHeader>VICE PRESIDENTS</SubHeader>
@@ -594,43 +594,7 @@ const PanelView = () => {
                       </div>
                     )}
 
-                    {/* Line 5: Departmental Heads: In list format (ExecutiveRow) */}
-                    {filteredDepartments.length > 0 && (
-                       <div className="space-y-8">
-                         <SubHeader>HEAD OF DEPARTMENTS</SubHeader>
-                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                           {filteredDepartments.map((p: any, i: number) => (
-                             <ExecutiveRow 
-                               key={`dept-${i}`}
-                               {...p} 
-                               role={p.dept ? `Head of ${p.dept}` : (p.role || "Department Head")}
-                               isAdmin={isAdmin}
-                               onUpload={(url: string) => handleMemberUpdate(getMemberPath('departments', i), url)}
-                             />
-                           ))}
-                         </div>
-                       </div>
-                    )}
-
-                    {/* Line 6: Assistant General Secretary: In list format (ExecutiveRow) */}
-                    {filteredAsstGeneralSecretary.length > 0 && (
-                      <div className="space-y-8">
-                        <SubHeader>ASSISTANT GENERAL SECRETARY</SubHeader>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                          {filteredAsstGeneralSecretary.map((p: any, i: number) => (
-                            <ExecutiveRow 
-                              key={`ags-${i}`} 
-                              {...p} 
-                              role={p.role || "Assistant General Secretary"}
-                              isAdmin={isAdmin}
-                              onUpload={(url: string) => handleMemberUpdate(getMemberPath('secretaries.asstGeneralSecretary', i), url)}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Line 7: Assistant Vice Presidents: In list format (ExecutiveRow) */}
+                    {/* Assistant Vice Presidents: In list format (ExecutiveRow) */}
                     {filteredAssistantVicePresidents.length > 0 && (
                       <div className="space-y-12">
                         <SubHeader>ASSISTANT VICE PRESIDENTS</SubHeader>
@@ -648,9 +612,10 @@ const PanelView = () => {
                       </div>
                     )}
 
-                    {/* Line 8: And then the rest: Joint Secretary, Organizing Secretary, Corresponding Secretary */}
+                    {/* Secretaries Grid */}
                     {(filteredJointSecretary.length > 0 || 
                       filteredOrganizingSecretary.length > 0 || 
+                      filteredAsstGeneralSecretary.length > 0 || 
                       filteredCorrespondingSecretary.length > 0) && (
                        <div className="space-y-16">
                          {filteredJointSecretary.length > 0 && (
@@ -685,6 +650,22 @@ const PanelView = () => {
                              </div>
                            </div>
                          )}
+                         {filteredAsstGeneralSecretary.length > 0 && (
+                           <div className="space-y-8">
+                             <SubHeader>ASSISTANT GENERAL SECRETARY</SubHeader>
+                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                               {filteredAsstGeneralSecretary.map((p: any, i: number) => (
+                                 <ExecutiveRow 
+                                   key={`ags-${i}`}
+                                   {...p} 
+                                   role={p.role || "Assistant General Secretary"}
+                                   isAdmin={isAdmin}
+                                   onUpload={(url: string) => handleMemberUpdate(getMemberPath('secretaries.asstGeneralSecretary', i), url)}
+                                 />
+                               ))}
+                             </div>
+                           </div>
+                         )}
                          {filteredCorrespondingSecretary.length > 0 && (
                            <div className="space-y-8">
                              <SubHeader>CORRESPONDING SECRETARY</SubHeader>
@@ -701,6 +682,24 @@ const PanelView = () => {
                              </div>
                            </div>
                          )}
+                       </div>
+                    )}
+
+                    {/* Departments Grid */}
+                    {filteredDepartments.length > 0 && (
+                       <div className="space-y-8">
+                         <SubHeader>HEAD OF DEPARTMENTS</SubHeader>
+                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                           {filteredDepartments.map((p: any, i: number) => (
+                             <ExecutiveRow 
+                               key={i}
+                               {...p} 
+                               role={p.dept ? `Head of ${p.dept}` : p.role}
+                               isAdmin={isAdmin}
+                               onUpload={(url: string) => handleMemberUpdate(getMemberPath('departments', i), url)}
+                             />
+                           ))}
+                         </div>
                        </div>
                     )}
                   </>

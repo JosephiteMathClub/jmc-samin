@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { DashboardSection } from '../DashboardSection';
 import { DashboardFileUpload } from '../DashboardFileUpload';
+import { DashboardFormField } from '../DashboardFormField';
 import { resolveImageUrl } from '@/lib/utils';
 
 interface DeveloperProfile {
@@ -22,6 +23,7 @@ interface DeveloperProfile {
   role: string;
   alias?: string;
   image: string;
+  searchCaption?: string;
 }
 
 interface SupportingDevProfile {
@@ -30,6 +32,7 @@ interface SupportingDevProfile {
   role: string;
   alias?: string;
   image: string;
+  searchCaption?: string;
 }
 
 interface DashboardDevelopersSectionProps {
@@ -69,7 +72,8 @@ export const DashboardDevelopersSection: React.FC<DashboardDevelopersSectionProp
     name: data?.samin?.name || "Samin Tausif",
     role: data?.samin?.role || "Lead Developer & Architect",
     alias: data?.samin?.alias || "Chief Platform Creator",
-    image: data?.samin?.image || DEFAULT_DEV_IMAGES.samin
+    image: data?.samin?.image || DEFAULT_DEV_IMAGES.samin,
+    searchCaption: data?.samin?.searchCaption || ""
   };
 
   const supportingList: SupportingDevProfile[] = DEFAULT_DEV_IMAGES.supporting.map((defaultDev, idx) => {
@@ -79,7 +83,8 @@ export const DashboardDevelopersSection: React.FC<DashboardDevelopersSectionProp
       name: saved?.name || defaultDev.name,
       role: saved?.role || defaultDev.role,
       alias: saved?.alias || defaultDev.alias,
-      image: saved?.image || defaultDev.image
+      image: saved?.image || defaultDev.image,
+      searchCaption: saved?.searchCaption || ""
     };
   });
 
@@ -98,10 +103,10 @@ export const DashboardDevelopersSection: React.FC<DashboardDevelopersSectionProp
           </div>
           <div>
             <h3 className="text-lg font-black text-white uppercase tracking-tight font-display flex items-center gap-2">
-              Developer Page Images <Sparkles size={16} className="text-amber-400" />
+              Developer Page Images & Search Captions <Sparkles size={16} className="text-amber-400" />
             </h3>
             <p className="text-xs text-zinc-400 font-sans mt-0.5">
-              Upload official photos for Samin Tausif and the Idea Representers & Debuggers on the <code className="text-amber-300 font-mono">/developers</code> page.
+              Manage photos and Google/AI search result captions for Samin Tausif and the supporting developers on the <code className="text-amber-300 font-mono">/developers</code> page.
             </p>
           </div>
         </div>
@@ -121,9 +126,9 @@ export const DashboardDevelopersSection: React.FC<DashboardDevelopersSectionProp
       <DashboardSection
         icon={Award}
         title="Chief Platform Creator & Lead Architect"
-        description="Official profile portrait for Samin Tausif rendered in the spotlight 3D monolithic card."
+        description="Official profile portrait and search snippet caption for Samin Tausif rendered on /developers and in search results."
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Visual Preview Box */}
           <div className="lg:col-span-4 flex flex-col items-center">
             <div className="relative aspect-square w-full max-w-[240px] rounded-3xl overflow-hidden bg-gradient-to-br from-amber-500/20 via-zinc-900 to-black border-2 border-amber-500/40 shadow-2xl group">
@@ -162,8 +167,8 @@ export const DashboardDevelopersSection: React.FC<DashboardDevelopersSectionProp
             </div>
           </div>
 
-          {/* Upload Controls */}
-          <div className="lg:col-span-8 space-y-4">
+          {/* Upload & Search Caption Controls */}
+          <div className="lg:col-span-8 space-y-5">
             <DashboardFileUpload
               label="Upload Samin Tausif's Photo"
               description="Recommended: High-resolution square or portrait photo (800x800px or higher, .jpg, .png, .webp)."
@@ -176,7 +181,7 @@ export const DashboardDevelopersSection: React.FC<DashboardDevelopersSectionProp
               onDelete={() => updateSaminField('image', DEFAULT_DEV_IMAGES.samin)}
             />
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="text-[11px] text-zinc-500 font-mono flex items-center gap-1.5">
                 <ImageIcon size={13} className="text-amber-400" />
                 <span>Formats: JPG, PNG, WebP (Max 10MB)</span>
@@ -193,6 +198,28 @@ export const DashboardDevelopersSection: React.FC<DashboardDevelopersSectionProp
                 </button>
               )}
             </div>
+
+            <div className="pt-4 border-t border-white/10 space-y-3">
+              <DashboardFormField
+                label="Search Result Caption (Google & AI)"
+                description="Short message shown when someone or an AI searches for Samin Tausif (120–160 characters recommended)."
+                type="textarea"
+                value={saminData.searchCaption}
+                placeholder="e.g. Samin Tausif is the Lead Developer & Chief Architect of the official Josephite Math Club website."
+                onChange={(val) => updateSaminField('searchCaption', val)}
+              />
+              {saminData.searchCaption?.trim() && (
+                <div className="p-3.5 rounded-xl bg-black/40 border border-white/10 space-y-1">
+                  <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">Search Snippet Preview</p>
+                  <p className="text-xs font-semibold text-amber-300 truncate">
+                    {saminData.name} – {saminData.role} | Josephite Math Club
+                  </p>
+                  <p className="text-[11px] text-zinc-300 leading-relaxed line-clamp-2">
+                    {saminData.searchCaption}
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </DashboardSection>
@@ -201,7 +228,7 @@ export const DashboardDevelopersSection: React.FC<DashboardDevelopersSectionProp
       <DashboardSection
         icon={Workflow}
         title="Idea Representers & System Debuggers"
-        description="Upload individual photos for Tawhid Bin Omar, Sharafi Ahmed, and Sanjid Kabir."
+        description="Upload individual photos and set Google/AI search result captions for Tawhid Bin Omar, Sharafi Ahmed, and Sanjid Kabir."
       >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {supportingList.map((dev, index) => {
@@ -258,6 +285,26 @@ export const DashboardDevelopersSection: React.FC<DashboardDevelopersSectionProp
                     onValueChange={(val) => updateSupportingField(index, 'image', val)}
                     onDelete={() => updateSupportingField(index, 'image', defaultDev.image)}
                   />
+
+                  {/* Search Result Caption */}
+                  <div className="pt-3 border-t border-white/5 space-y-2">
+                    <DashboardFormField
+                      label="Search Result Caption (Google & AI)"
+                      description="Shown in search results for this developer (120–160 chars recommended)."
+                      type="textarea"
+                      value={dev.searchCaption}
+                      placeholder={`e.g. ${dev.name} is an ${dev.role} for the official Josephite Math Club website.`}
+                      onChange={(val) => updateSupportingField(index, 'searchCaption', val)}
+                    />
+                    {dev.searchCaption?.trim() && (
+                      <div className="p-2.5 rounded-xl bg-black/40 border border-white/10 space-y-0.5">
+                        <p className="text-[9px] font-mono text-zinc-500 uppercase tracking-wider">Search Preview</p>
+                        <p className="text-[11px] text-zinc-300 leading-snug line-clamp-2">
+                          {dev.searchCaption}
+                        </p>
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 {/* Footer Reset & Status */}

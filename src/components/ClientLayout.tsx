@@ -123,21 +123,25 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   }, [pathname]);
 
   return (
-    <AnimatePresence mode="wait">
-      {!splashFinished ? (
-        <SplashScreen 
-          key="splash" 
-          isLoaded={!contentLoading && !authLoading} 
-          isAdminMode={isAdmin || isSuperAdmin}
-          logoUrl={content?.site?.logoUrl}
-          onFinish={() => {
-            if (typeof window !== "undefined") {
-              sessionStorage.setItem("jmc_splash_seen", "true");
-            }
-            setSplashFinished(true);
-          }} 
-        />
-      ) : isMaintenance ? (
+    <>
+      <AnimatePresence>
+        {!splashFinished && (
+          <SplashScreen 
+            key="splash" 
+            isLoaded={!contentLoading && !authLoading} 
+            isAdminMode={isAdmin || isSuperAdmin}
+            logoUrl={content?.site?.logoUrl}
+            onFinish={() => {
+              if (typeof window !== "undefined") {
+                sessionStorage.setItem("jmc_splash_seen", "true");
+              }
+              setSplashFinished(true);
+            }} 
+          />
+        )}
+      </AnimatePresence>
+
+      {isMaintenance && splashFinished ? (
         <MaintenanceView 
           key="maintenance"
           message={content?.site?.maintenanceMessage}
@@ -146,9 +150,9 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       ) : (
         <motion.div
           key="content"
-          initial={shouldReduceGfx ? { opacity: 1 } : { opacity: 0 }}
+          initial={shouldReduceGfx ? { opacity: 1 } : { opacity: 0.99 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: shouldReduceGfx ? 0.3 : 1 }}
+          transition={{ duration: shouldReduceGfx ? 0.3 : 0.6 }}
           className="min-h-screen flex flex-col relative overflow-hidden bg-transparent"
         >
           {/* Atmospheric Background */}
@@ -170,6 +174,6 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
           {!pathname?.startsWith("/admin") && <Footer />}
         </motion.div>
       )}
-    </AnimatePresence>
+    </>
   );
 }

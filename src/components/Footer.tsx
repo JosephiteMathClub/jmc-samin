@@ -49,8 +49,8 @@ const Footer = () => {
               </div>
             </Link>
             
-            <p className="text-sm font-medium leading-relaxed max-w-sm text-zinc-400">
-              Cultivating the next generation of logical thinkers and mathematical visionaries at St. Joseph Higher Secondary School. Host of the 8th Josephite Math Mania 2026. <span className="text-amber-400 font-serif italic block mt-1">&ldquo;Let Infinity Be Your Limit&rdquo; &infin;</span>
+            <p className="text-sm font-medium leading-relaxed max-w-sm">
+              Cultivating the next generation of logical thinkers and mathematical visionaries. Breaking boundaries through the language of the universe.
             </p>
 
             <div className="pt-4 flex items-center gap-6">

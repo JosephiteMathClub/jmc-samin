@@ -1,80 +1,99 @@
-import DevelopersView from "@/views/Developers";
-import { Metadata } from "next";
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import DevelopersView from '@/views/Developers';
+import {
+  buildDevelopersJsonLd,
+  extractAllDevelopers,
+  getDeveloperCaption,
+  getServerSiteContent,
+  getSiteUrl,
+  resolveAbsoluteUrl,
+  safeJsonLd,
+} from '@/lib/seo-content';
 
-export const metadata: Metadata = {
-  title: "Main Developer & Platform Architects | Josephite Math Club",
-  description: "Meet Samin Tausif, the main developer and chief architect of the official Josephite Math Club digital platform, and the engineering contributors.",
-  keywords: [
-    "Samin Tausif",
-    "Main Developer Josephite Math Club",
-    "Chief Architect JMC",
-    "Josephite Math Club Developers",
-    "Staff Web Engineers SJS",
-    "Tawhid Bin Omar",
-    "Sharafi Ahmed",
-    "Sanjid Kabir",
-    "JMC Web Platform Credits",
-  ],
-  alternates: {
-    canonical: "/developers",
-  },
-  openGraph: {
-    title: "Samin Tausif - Main Developer & Chief Architect | Josephite Math Club",
-    description: "Explore the features, systems, and architectural contributions engineered by Samin Tausif for the official JMC platform.",
-    url: "https://jmc-sjs.org/developers",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Samin Tausif - Main Developer & Chief Architect",
-    description: "The main developer and architectural visionary behind the official Josephite Math Club web application.",
-  },
-};
+export const dynamic = 'force-dynamic';
 
-export default function DevelopersPage() {
-  const developersJsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://jmc-sjs.org/developers#webpage",
-        "url": "https://jmc-sjs.org/developers",
-        "name": "Samin Tausif - Main Developer & Platform Architects",
-        "description": "Samin Tausif, the main developer and chief platform architect of the official Josephite Math Club digital ecosystem.",
-        "isPartOf": {
-          "@id": "https://jmc-sjs.org/#website"
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await getServerSiteContent();
+  const developers = extractAllDevelopers(content);
+  const baseUrl = getSiteUrl();
+  const lead = developers[0];
+  const leadCaption = lead ? getDeveloperCaption(lead) : '';
+  const allNames = developers.map((d) => d.name).join(', ');
+  const description = (leadCaption || `Meet ${allNames}, the developers and architects behind the official Josephite Math Club (JMC) web platform.`).slice(0, 160);
+
+  return {
+    title: 'Developers & Platform Architects',
+    description,
+    keywords: [
+      'Josephite Math Club Developers',
+      'JMC Web Platform Credits',
+      'Main Developer Josephite Math Club',
+      'Chief Architect JMC',
+      ...developers.map((d) => d.name),
+      ...developers.map((d) => `${d.name} Josephite Math Club`),
+    ],
+    alternates: {
+      canonical: `${baseUrl}/developers`,
+    },
+    openGraph: {
+      title: `${lead ? `${lead.name} & ` : ''}Developers | Josephite Math Club`,
+      description,
+      url: `${baseUrl}/developers`,
+      siteName: 'Josephite Math Club',
+      type: 'website',
+      images: [
+        {
+          url: resolveAbsoluteUrl(lead?.image || '/images/og-image.png', baseUrl),
+          alt: `${lead?.name || 'Josephite Math Club'} – Platform Developer`,
         },
-        "breadcrumb": {
-          "@id": "https://jmc-sjs.org/developers#breadcrumb"
-        }
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${lead ? `${lead.name} & ` : ''}Developers | Josephite Math Club`,
+      description,
+      images: [resolveAbsoluteUrl(lead?.image || '/images/og-image.png', baseUrl)],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-snippet': -1,
+        'max-image-preview': 'large',
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://jmc-sjs.org/developers#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://jmc-sjs.org"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Developers",
-            "item": "https://jmc-sjs.org/developers"
-          }
-        ]
-      }
-    ]
+    },
   };
+}
+
+export default async function DevelopersPage() {
+  const content = await getServerSiteContent();
+  const developers = extractAllDevelopers(content);
+  const baseUrl = getSiteUrl();
+  const developersJsonLd = buildDevelopersJsonLd(developers, baseUrl);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(developersJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(developersJsonLd) }}
       />
+      <section className="sr-only" aria-label="Josephite Math Club Developers Directory">
+        <h1>Josephite Math Club Developers &amp; Platform Architects</h1>
+        <ul>
+          {developers.map((dev) => (
+            <li key={dev.slug}>
+              <Link href={`/developers/${dev.slug}`}>
+                {dev.name} — {dev.role}
+                {dev.alias ? ` (${dev.alias})` : ''}
+              </Link>
+              <p>{getDeveloperCaption(dev)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
       <DevelopersView />
     </>
   );

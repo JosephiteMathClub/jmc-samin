@@ -247,16 +247,20 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ initialSection }) => {
   }, []);
 
   const updateNestedField = useCallback((section: string, subSection: string, field: string, value: any) => {
-    setLocalContent((prev: any) => ({
-      ...prev,
-      [section]: {
-        ...prev[section],
-        [subSection]: {
-          ...prev[section][subSection],
-          [field]: value
+    setLocalContent((prev: any) => {
+      const currentSection = prev?.[section] || {};
+      const currentSubSection = currentSection?.[subSection] || {};
+      return {
+        ...prev,
+        [section]: {
+          ...currentSection,
+          [subSection]: {
+            ...currentSubSection,
+            [field]: value
+          }
         }
-      }
-    }));
+      };
+    });
   }, []);
 
   const addListItem = useCallback((section: string, field: string, newItem: any) => {

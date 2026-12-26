@@ -369,12 +369,12 @@ export const DEFAULT_CONTENT = {
     { id: "Math Drawing", name: "Math Drawing", tagline: "Hand-drawn artistic competition.", category: "Solo track", icon: "Edit", isTeamEvent: false, teamSize: 1, isFree: false, allowedCategories: ["Primary", "Junior", "Secondary", "Higher Secondary"], bannerUrl: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80", description: "Hand-drawn artistic competition. Sketch pristine artwork illustrating mathematical concepts, tessellations, or non-Euclidean geometry." }
   ],
   festivalCalendar: {
-    title: "8th Josephite Math Mania 2026",
+    title: "10th Josephite National Math Festival",
     location: "St. Joseph Higher Secondary School, 97 Asad Avenue, Mohammadpur, Dhaka-1207",
     events: [
-      { day: "Day 1", dateStr: "24 Sept 2026", isoDate: "2026-09-24", title: "8th Josephite Math Mania 2026 - Day 1 (Individual & Intellectual Showdowns)", description: "Find-based and Proof-based Math Olympiads (BdMO qualifier), IQ Test, Human Calculator, Genesis, Geometry Dash, Sudoku & Rubik's Cube. Venue: St. Joseph Higher Secondary School campus.", location: "St. Joseph Higher Secondary School, 97 Asad Avenue, Mohammadpur, Dhaka-1207" },
-      { day: "Day 2", dateStr: "25 Sept 2026", isoDate: "2026-09-25", title: "8th Josephite Math Mania 2026 - Day 2 (Team & Interactive Adventures)", description: "Escape Room, Tic-Tac-Toe, Treasure Hunt, Calculus Bee, 5 Minute Professor & Wall Magazine displays.", location: "St. Joseph Higher Secondary School, 97 Asad Avenue, Mohammadpur, Dhaka-1207" },
-      { day: "Day 3", dateStr: "26 Sept 2026", isoDate: "2026-09-26", title: "8th Josephite Math Mania 2026 - Day 3 (Grand Finale, Awards & Regional Direct Qualifications)", description: "Grand Finale, BdMO regional qualifiers announcement, prize distribution ceremony, and alumni reunion. Motto: Let Infinity Be Your Limit.", location: "St. Joseph Higher Secondary School, 97 Asad Avenue, Mohammadpur, Dhaka-1207" }
+      { day: "Day 1", dateStr: "24 Sept 2026", isoDate: "2026-09-24", title: "10th Josephite National Math Festival - Day 1 (Solo Segments)", description: "Solo Math Olympiad, Speed Math, Rubik's Cube, Sudoku & IQ Test. Venue: St. Joseph Higher Secondary School campus.", location: "St. Joseph Higher Secondary School, 97 Asad Avenue, Mohammadpur, Dhaka-1207" },
+      { day: "Day 2", dateStr: "25 Sept 2026", isoDate: "2026-09-25", title: "10th Josephite National Math Festival - Day 2 (Team Mania & Workshops)", description: "Team Math Mania, Game of Games, Math Quiz, Escape Room & Interactive Math Workshops.", location: "St. Joseph Higher Secondary School, 97 Asad Avenue, Mohammadpur, Dhaka-1207" },
+      { day: "Day 3", dateStr: "26 Sept 2026", isoDate: "2026-09-26", title: "10th Josephite National Math Festival - Grand Finale & Awards", description: "Grand Finale, Exhibition, Closing Ceremony & Prize Distribution. St. Joseph Campus.", location: "St. Joseph Higher Secondary School, 97 Asad Avenue, Mohammadpur, Dhaka-1207" }
     ]
   },
   handouts: {

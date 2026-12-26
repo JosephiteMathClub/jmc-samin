@@ -740,9 +740,8 @@ export default function DevelopersView() {
                   </motion.div>
                 </motion.div>
 
-                {/* ------------------------------------------------------------- */}
                 {/* Right Column: Bio & Comprehensive Contributions Bento Deck */}
-                {/* ------------------------------------------------------------- */}
+
                 <div className="lg:col-span-7 space-y-8">
                   
                   {/* Master Bio Introduction */}

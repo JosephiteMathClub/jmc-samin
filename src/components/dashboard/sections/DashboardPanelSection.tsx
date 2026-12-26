@@ -77,6 +77,7 @@ const DashboardPanelSectionComponent: React.FC<DashboardPanelSectionProps> = ({
   const [placeRole, setPlaceRole] = useState<string>('President');
   const [placeDept, setPlaceDept] = useState<string>('Internal Affairs');
   const [placeImageUrl, setPlaceImageUrl] = useState<string>('');
+  const [placeSearchCaption, setPlaceSearchCaption] = useState<string>('');
 
   // Inline feedback message
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -368,7 +369,8 @@ const DashboardPanelSectionComponent: React.FC<DashboardPanelSectionProps> = ({
     const newMemberObj: any = {
       name: placeName.trim(),
       role: placeRole.trim() || 'Executive Member',
-      imageUrl: placeImageUrl.trim()
+      imageUrl: placeImageUrl.trim(),
+      searchCaption: placeSearchCaption.trim()
     };
 
     if (placeCategory === 'departments') {
@@ -391,6 +393,7 @@ const DashboardPanelSectionComponent: React.FC<DashboardPanelSectionProps> = ({
     // Reset form
     setPlaceName('');
     setPlaceImageUrl('');
+    setPlaceSearchCaption('');
     setIsAddMemberModalOpen(false);
   };
 
@@ -459,6 +462,21 @@ const DashboardPanelSectionComponent: React.FC<DashboardPanelSectionProps> = ({
                 <DashboardFormField label="Name" value={m.name} onChange={(val) => updateListItem('moderators', i, { name: val })} />
                 <DashboardFormField label="Role" value={m.role} onChange={(val) => updateListItem('moderators', i, { role: val })} />
               </div>
+              <DashboardFormField
+                label="Search Result Caption (Google & AI)"
+                description="Short caption displayed when someone or an AI searches for this moderator (120–160 characters recommended)."
+                type="textarea"
+                value={m.searchCaption || ''}
+                placeholder={`e.g. ${m.name || 'Moderator Name'} is the ${m.role || 'Moderator'} of the Josephite Math Club at St. Joseph Higher Secondary School.`}
+                onChange={(val) => updateListItem('moderators', i, { searchCaption: val })}
+              />
+              {m.searchCaption?.trim() && (
+                <div className="p-3 rounded-xl bg-black/40 border border-white/10 space-y-0.5">
+                  <p className="text-[9px] font-mono text-zinc-500 uppercase tracking-wider">Search Snippet Preview</p>
+                  <p className="text-xs font-semibold text-amber-300 truncate">{m.name || 'Moderator'} – {m.role || 'Moderator'} | Josephite Math Club</p>
+                  <p className="text-[11px] text-zinc-300 leading-snug line-clamp-2">{m.searchCaption}</p>
+                </div>
+              )}
               <DashboardFileUpload 
                 label="Profile Image" 
                 value={m.imageUrl} 
@@ -713,11 +731,11 @@ const DashboardPanelSectionComponent: React.FC<DashboardPanelSectionProps> = ({
               {/* Core Executive Categories */}
               {[
                 { id: 'president', label: 'President', icon: Star, defaultRole: 'President', note: 'Single line layout on panel page' },
-                { id: 'deputyPresidents', label: 'Deputy Presidents', icon: Award, defaultRole: 'Deputy President', note: 'Single line layout on panel page (after President)' },
-                { id: 'generalSecretary', label: 'General Secretary', icon: Briefcase, defaultRole: 'General Secretary', note: 'Single line layout on panel page (after Deputy Presidents)' },
+                { id: 'generalSecretary', label: 'General Secretary', icon: Briefcase, defaultRole: 'General Secretary', note: 'Single line layout on panel page' },
+                { id: 'deputyPresidents', label: 'Deputy Presidents', icon: Award, defaultRole: 'Deputy President', note: 'Single line layout on panel page' },
                 { id: 'vicePresidents', label: 'Vice Presidents', icon: Award, defaultRole: 'Vice President', note: 'Displayed in rounded square boxes (cards)' },
-                { id: 'departments', label: 'Department Heads', icon: Users, isDept: true, defaultRole: 'Head of Department', note: 'Displayed in list format (after Vice Presidents)' },
-                { id: 'assistantVicePresidents', label: 'Assistant Vice Presidents', icon: Users, defaultRole: 'Assistant Vice President', note: 'Separate section (displayed in list format after Asst. General Secretary)' },
+                { id: 'assistantVicePresidents', label: 'Assistant Vice Presidents', icon: Users, defaultRole: 'Assistant Vice President', note: 'Separate section (displayed in list format on panel page)' },
+                { id: 'departments', label: 'Department Heads', icon: Users, isDept: true, defaultRole: 'Head of Department' },
               ].map((category) => {
                 const list = (executiveTab === 'current' 
                   ? data?.executive?.current?.[category.id] 
@@ -868,6 +886,24 @@ const DashboardPanelSectionComponent: React.FC<DashboardPanelSectionProps> = ({
                                   />
                                 </div>
                               )}
+
+                              <div className="md:col-span-2 space-y-2">
+                                <DashboardFormField
+                                  label="Search Result Caption (Google & AI)"
+                                  description="Short message displayed in Google & AI search results for this member (120–160 characters recommended)."
+                                  type="textarea"
+                                  value={m.searchCaption || ''}
+                                  placeholder={`e.g. ${m.name || 'Member Name'} serves as ${m.role || category.defaultRole} of the Josephite Math Club (JMC).`}
+                                  onChange={(val) => updateDeepListItem(getEditorPath([category.id]), i, { searchCaption: val })}
+                                />
+                                {m.searchCaption?.trim() && (
+                                  <div className="p-3 rounded-xl bg-black/40 border border-white/10 space-y-0.5">
+                                    <p className="text-[9px] font-mono text-zinc-500 uppercase tracking-wider">Search Snippet Preview</p>
+                                    <p className="text-xs font-semibold text-amber-300 truncate">{m.name || 'Member'} – {m.role || category.defaultRole} | Josephite Math Club</p>
+                                    <p className="text-[11px] text-zinc-300 leading-snug line-clamp-2">{m.searchCaption}</p>
+                                  </div>
+                                )}
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -976,6 +1012,15 @@ const DashboardPanelSectionComponent: React.FC<DashboardPanelSectionProps> = ({
                                   onChange={(val) => updateDeepListItem(getEditorPath(['secretaries', sec.id]), i, { role: val })} 
                                 />
                               </div>
+
+                              <DashboardFormField
+                                label="Search Result Caption (Google & AI)"
+                                description="Short caption shown in Google & AI search results (120–160 chars recommended)."
+                                type="textarea"
+                                value={s.searchCaption || ''}
+                                placeholder={`e.g. ${s.name || 'Member Name'} is the ${s.role || sec.defaultRole} of the Josephite Math Club.`}
+                                onChange={(val) => updateDeepListItem(getEditorPath(['secretaries', sec.id]), i, { searchCaption: val })}
+                              />
 
                               <DashboardFileUpload 
                                 label="Photo" 
@@ -1274,27 +1319,27 @@ const DashboardPanelSectionComponent: React.FC<DashboardPanelSectionProps> = ({
                       const cat = e.target.value;
                       setPlaceCategory(cat);
                       if (cat === 'president') setPlaceRole('President');
-                      else if (cat === 'deputyPresidents') setPlaceRole('Deputy President');
                       else if (cat === 'generalSecretary') setPlaceRole('General Secretary');
+                      else if (cat === 'deputyPresidents') setPlaceRole('Deputy President');
                       else if (cat === 'vicePresidents') setPlaceRole('Vice President');
-                      else if (cat === 'departments') setPlaceRole('Head of ' + placeDept);
-                      else if (cat === 'secretaries.asstGeneralSecretary') setPlaceRole('Assistant General Secretary');
                       else if (cat === 'assistantVicePresidents') setPlaceRole('Assistant Vice President');
+                      else if (cat === 'departments') setPlaceRole('Head of ' + placeDept);
                       else if (cat === 'secretaries.jointSecretary') setPlaceRole('Joint Secretary');
                       else if (cat === 'secretaries.organizingSecretary') setPlaceRole('Organizing Secretary');
+                      else if (cat === 'secretaries.asstGeneralSecretary') setPlaceRole('Assistant General Secretary');
                       else if (cat === 'secretaries.correspondingSecretary') setPlaceRole('Corresponding Secretary');
                     }}
                     className="w-full px-4 py-3 bg-white/5 border border-white/10 focus:border-amber-500 rounded-xl text-white font-mono text-xs focus:outline-none transition-colors cursor-pointer"
                   >
                     <option value="president" className="bg-zinc-900 text-white">President</option>
-                    <option value="deputyPresidents" className="bg-zinc-900 text-white">Deputy President</option>
                     <option value="generalSecretary" className="bg-zinc-900 text-white">General Secretary</option>
+                    <option value="deputyPresidents" className="bg-zinc-900 text-white">Deputy President</option>
                     <option value="vicePresidents" className="bg-zinc-900 text-white">Vice President</option>
-                    <option value="departments" className="bg-zinc-900 text-white">Department Head</option>
-                    <option value="secretaries.asstGeneralSecretary" className="bg-zinc-900 text-white">Assistant General Secretary</option>
                     <option value="assistantVicePresidents" className="bg-zinc-900 text-white">Assistant Vice President</option>
+                    <option value="departments" className="bg-zinc-900 text-white">Department Head</option>
                     <option value="secretaries.jointSecretary" className="bg-zinc-900 text-white">Joint Secretary</option>
                     <option value="secretaries.organizingSecretary" className="bg-zinc-900 text-white">Organizing Secretary</option>
+                    <option value="secretaries.asstGeneralSecretary" className="bg-zinc-900 text-white">Assistant General Secretary</option>
                     <option value="secretaries.correspondingSecretary" className="bg-zinc-900 text-white">Corresponding Secretary</option>
                   </select>
                 </div>
@@ -1344,6 +1389,21 @@ const DashboardPanelSectionComponent: React.FC<DashboardPanelSectionProps> = ({
                     placeholder="e.g. Intesher Alam Manam"
                     className="w-full px-4 py-3 bg-white/5 border border-white/10 focus:border-amber-500 rounded-xl text-white font-mono text-xs focus:outline-none transition-colors"
                     required
+                  />
+                </div>
+
+                {/* Search Result Caption */}
+                <div className="space-y-2">
+                  <label className="text-xs font-mono font-bold uppercase tracking-widest text-zinc-400 flex items-center justify-between">
+                    <span>Search Result Caption (Google & AI)</span>
+                    <span className="text-[10px] text-zinc-500 lowercase">optional, 120–160 chars</span>
+                  </label>
+                  <textarea
+                    value={placeSearchCaption}
+                    onChange={(e) => setPlaceSearchCaption(e.target.value)}
+                    placeholder="Short caption shown in Google & AI search results for this member."
+                    rows={3}
+                    className="w-full px-4 py-3 bg-white/5 border border-white/10 focus:border-amber-500 rounded-xl text-white font-mono text-xs focus:outline-none transition-colors resize-none"
                   />
                 </div>
 

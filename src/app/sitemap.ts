@@ -1,35 +1,65 @@
 import { MetadataRoute } from 'next';
-import siteContent from '@/data/site-content.json';
+import {
+  extractAllDevelopers,
+  extractAllPanelMembers,
+  getServerSiteContent,
+  getSiteUrl,
+} from '@/lib/seo-content';
 
-const BASE_URL = 'https://jmc-sjs.org';
+export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticRoutes = [
-    { url: `${BASE_URL}/`, lastModified: new Date(), changeFrequency: 'daily' as const, priority: 1.0 },
-    { url: `${BASE_URL}/about`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.8 },
-    { url: `${BASE_URL}/events`, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 0.9 },
-    { url: `${BASE_URL}/notices`, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 0.9 },
-    { url: `${BASE_URL}/challenge-problems`, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 0.8 },
-    { url: `${BASE_URL}/gallery`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.7 },
-    { url: `${BASE_URL}/developers`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.5 },
-    { url: `${BASE_URL}/articles`, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 0.8 },
-    { url: `${BASE_URL}/online-events`, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 0.8 },
+  const baseUrl = getSiteUrl();
+  const content = await getServerSiteContent();
+  const now = new Date();
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/`, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
+    { url: `${baseUrl}/panel`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${baseUrl}/developers`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${baseUrl}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/events`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/notices`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/challenge-problems`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/gallery`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/articles`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/online-events`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
   ];
 
-  // Dynamically load articles slugs if available
-  const articles = (siteContent as any).articles || [];
-
-  const dynamicArticleRoutes = articles.map((article: any) => ({
-    url: `${BASE_URL}/articles/${article.slug}`,
-    lastModified: article.date ? new Date(article.date) : new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
+  const panelMembers = extractAllPanelMembers(content);
+  const panelProfileRoutes: MetadataRoute.Sitemap = panelMembers.map((member) => ({
+    url: `${baseUrl}/panel/${member.slug}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: member.group === 'former' ? 0.7 : 0.9,
   }));
 
-  const allRoutes = [...staticRoutes, ...dynamicArticleRoutes];
+  const developers = extractAllDevelopers(content);
+  const developerProfileRoutes: MetadataRoute.Sitemap = developers.map((dev) => ({
+    url: `${baseUrl}/developers/${dev.slug}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.9,
+  }));
 
-  // Safely deduplicate routes based on the 'url' property
-  const uniqueRoutesMap = new Map<string, typeof allRoutes[0]>();
+  const articles = Array.isArray(content?.articles) ? content.articles : [];
+  const dynamicArticleRoutes: MetadataRoute.Sitemap = articles
+    .filter((article: any) => article && article.slug)
+    .map((article: any) => ({
+      url: `${baseUrl}/articles/${article.slug}`,
+      lastModified: article.date ? new Date(article.date) : now,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    }));
+
+  const allRoutes = [
+    ...staticRoutes,
+    ...developerProfileRoutes,
+    ...panelProfileRoutes,
+    ...dynamicArticleRoutes,
+  ];
+
+  const uniqueRoutesMap = new Map<string, MetadataRoute.Sitemap[number]>();
   for (const route of allRoutes) {
     if (route.url) {
       uniqueRoutesMap.set(route.url.toLowerCase(), route);
