@@ -740,8 +740,9 @@ export default function DevelopersView() {
                   </motion.div>
                 </motion.div>
 
+                {/* ------------------------------------------------------------- */}
                 {/* Right Column: Bio & Comprehensive Contributions Bento Deck */}
-
+                {/* ------------------------------------------------------------- */}
                 <div className="lg:col-span-7 space-y-8">
                   
                   {/* Master Bio Introduction */}
@@ -890,7 +891,7 @@ export default function DevelopersView() {
                       src={dev.image} 
                       alt={dev.name}
                       fill
-                      className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                      className="object-cover transition-all duration-700 group-hover:scale-105"
                       referrerPolicy="no-referrer"
                       onError={(e) => {
                         (e.target as any).style.display = 'none';
